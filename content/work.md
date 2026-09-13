@@ -13,38 +13,61 @@ During the day I work at [Automattic](https://automattic.com) building [Beeper](
 
 I also spend some of my spare time hacking on various code based projects. These are my current favorite in-progress projects:
 
-<div class="flex work-items">
-    <div class="work third">
+<div class="work-items">
+    <article class="work">
         <h3>Babbleserv</h3>
-        <p class="description"><em>Babbleserv is a Matrix homeserver built on top of FoundationDB primitives.</em></p>
-        <p class="meta"><span>Language:</span> Go<br /><span>Database:</span> FoundationDB</p>
-        <p>
+        <p class="description">A Matrix homeserver built on top of FoundationDB primitives.</p>
+        <ul class="meta">
+            <li>Go</li>
+            <li>FoundationDB</li>
+        </ul>
+        <p class="actions">
             <a class="button" href="https://github.com/beeper/babbleserv">GitHub</a>
         </p>
-    </div>
-    <div class="work third">
+    </article>
+    <article class="work">
         <h3>pyinfra</h3>
-        <p class="description"><em>pyinfra turns Python code into shell commands and runs them on your servers.</em></p>
-        <p class="meta"><span>Language:</span> Python<br /><span>Systems:</span> Linux, BSD, MacOS</p>
-        <p>
+        <p class="description">Turns Python code into shell commands and runs them on your servers.</p>
+        <ul class="meta">
+            <li>Python</li>
+            <li>Linux</li>
+            <li>BSD</li>
+            <li>macOS</li>
+        </ul>
+        <p class="actions">
             <a class="button" href="https://pyinfra.com">Website</a>
             <a class="button" href="https://docs.pyinfra.com">Docs</a>
             <a class="button" href="https://github.com/pyinfra-dev/pyinfra">GitHub</a>
         </p>
-    </div>
-    <div class="work third">
+    </article>
+    <article class="work">
         <h3>Kanmail</h3>
-        <p class="description"><em>A cross-platform desktop email client that functions like a kanban board.</em></p>
-        <p class="meta"><span>Languages:</span> Python, JavaScript<br /><span>Systems:</span> MacOS, Windows, Linux</p>
-        <p>
+        <p class="description">A cross-platform desktop email client that functions like a kanban board.</p>
+        <ul class="meta">
+            <li>Python</li>
+            <li>JavaScript</li>
+            <li>macOS</li>
+            <li>Windows</li>
+            <li>Linux</li>
+        </ul>
+        <p class="actions">
             <a class="button" href="https://kanmail.io">Website</a>
         </p>
-    </div>
+    </article>
+    <article class="work">
+        <h3>verified.fyi</h3>
+        <p class="description">Scores any website across 200+ trust signals and explains the verdict in plain English.</p>
+        <ul class="meta">
+        </ul>
+        <p class="actions">
+            <a class="button" href="https://verified.fyi">Website</a>
+        </p>
+    </article>
 </div>
 
 I have also built, and mostly retired, many other projects over the years. My [GitHub](https://github.com/fizzadar) has some of them. While writing this I figured it'd be fun to make a rough timeline of major milestones along with the languages/skills used and learnt:
 
-<div class="flex timeline">
+<div class="timeline">
     <div class="timeline-item">
         <h5>2005</h5>
         <h4>Started learning HTML/CSS</h4>

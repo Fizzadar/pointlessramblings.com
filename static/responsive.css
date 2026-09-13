@@ -104,8 +104,12 @@
         border-left-width: 0;
     }
 
-    div.work {
-        width: 100%;
+    /* The band goes edge-to-edge on mobile, like div.post.intro p above it. */
+    div.work-items {
+        gap: var(--space-md);
+        padding: var(--space-xl) var(--space-md);
+        margin: var(--space-lg) 0;
+        border-inline: 0;
     }
 
     img.headshot {
@@ -118,6 +122,13 @@
         a {
             text-align: center;
         }
+    }
+}
+
+/* The 50/50 pair gets too narrow to hold a description below this. */
+@media (max-width: 560px) {
+    div.work-items {
+        grid-template-columns: minmax(0, 1fr);
     }
 }
 

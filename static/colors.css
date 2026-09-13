@@ -41,6 +41,20 @@ body.green {
     body {
         background: white;
         color: #333;
+
+        /* Work page. Card is lighter than the band it sits on. */
+        --work-band: #F0F0F0;
+        --work-card: white;
+        --work-rule: black;        /* the site's structural rule */
+        --work-rule-hair: #D7D7D7; /* subdivision inside a card */
+        --work-spine: #C7C7C7;     /* timeline spine */
+        --work-control-rule: black;
+        --work-button-ink: #333;   /* 12.6:1 on card */
+        --work-ink-2: #666;        /*  5.7:1 on card */
+        /* Filled states reverse to white, so they need the darker green. */
+        --work-btn-fill: var(--color-dark);
+        --work-btn-fill-ink: white; /* 4.9:1 on --color-dark */
+        --work-focus: var(--color-dark); /* 4.9:1 on white */
     }
 
     a {
@@ -96,25 +110,28 @@ body.green {
         }
     }
 
-    div.work-items {
-        background: #F7F7F7;
-    }
-
-    div.work a.button {
-        padding: 10px;
-        font-size: 18px;
-        border: none;
-        cursor: pointer;
-        -webkit-apperance: none;
-        background: #D7D7D7;
-        color: #777;
-    }
 }
 
 @media (prefers-color-scheme: dark) {
     body {
         background: #181A1B;
         color: #C7C3BD;
+
+        /* Work page. Elevation runs the same direction as light mode —
+           the card is lighter than its band, which the old #121212 band
+           inverted (it sat below the #181A1B page background). */
+        --work-band: #101112;
+        --work-card: #1D1F20;
+        --work-rule: #33383B;
+        --work-rule-hair: #2A2E30;
+        --work-spine: #3D4245;     /* timeline spine */
+        --work-control-rule: #6B7176; /* 3.5:1 on card — UI boundary floor */
+        --work-button-ink: #C7C3BD;   /* 9.0:1 on card */
+        --work-ink-2: #9A958E;        /* 6.4:1 on card */
+        /* On dark the bright accent is the fill and the label goes near-black. */
+        --work-btn-fill: var(--color-light);
+        --work-btn-fill-ink: #10120F;    /* 8.7:1 on --color-light */
+        --work-focus: var(--color-light); /* 7.7:1 on card */
     }
 
     a {
@@ -169,16 +186,6 @@ body.green {
         color: #E8E6E3;
     }
 
-    div.work a.button {
-        padding: 10px;
-        font-size: 18px;
-        border: none;
-        cursor: pointer;
-        -webkit-apperance: none;
-        background: #1D1F20;
-        color: #C7C3BD;
-    }
-
     div.username-links {
         a svg {
             fill: white;
@@ -188,14 +195,5 @@ body.green {
         }
     }
 
-    div.work-items {
-        background: #121212;
-
-        .work {
-            a.button {
-                background
-            }
-        }
-    }
 }
 

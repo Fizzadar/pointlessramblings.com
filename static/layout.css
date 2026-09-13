@@ -1,3 +1,28 @@
+/* Hallmark · genre: editorial · scope: work page (project highlights + timeline)
+ * theme: site-native (Kelly Slab + Asap · 4-hue palette · 2px black rule · no radius)
+ * enrichment: none · motion: none added (existing 100ms colour idiom kept)
+ * pre-emit critique: P5 H5 E5 S5 R5 V4
+ */
+
+:root {
+    /* Spacing — 4pt scale. New tokens; existing rules keep their literals. */
+    --space-2xs: 4px;
+    --space-xs: 8px;
+    --space-sm: 12px;
+    --space-md: 16px;
+    --space-lg: 24px;
+    --space-xl: 40px;
+    --space-2xl: 64px;
+
+    /* The site's long-standing structural values, named */
+    --gutter: 30px;   /* content inset, matches div.post padding */
+    --measure: 790px; /* text column max-width */
+    --rule: 2px;      /* structural rule weight: sidebar, mast, intro block */
+
+    --dur-micro: 100ms; /* the site's existing transition duration */
+    --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+}
+
 * {
     box-sizing: border-box;
     -webkit-box-sizing: border-box;
@@ -364,73 +389,184 @@ div.flex {
     }
 }
 
+/* Project highlights — a banded grid of uniform cards.
+   The band is a full-width surface ruled top and bottom like section#mast;
+   the cards lift off it by lightness, edged in the site's 2px rule. */
+
 div.work-items {
-    padding: 40px 0;
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: var(--space-lg);
+    padding: var(--space-2xl) var(--gutter);
+    margin: var(--space-xl) 0;
+    background: var(--work-band);
+    border-block: var(--rule) solid var(--work-rule);
 }
-div.work {
-    display: inline-block;
+
+article.work {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+    padding: var(--space-lg);
+    background: var(--work-card);
+    border: var(--rule) solid var(--work-rule);
+
+    /* Cards carry their own inset — drop the inherited div.post gutter. */
+    h3, p, ul {
+        padding: 0;
+        max-width: none;
+    }
 
     h3 {
-        max-width: 100%;
-        margin-top: 20px;
+        margin: 0;
+        font-size: 26px;
+        line-height: 1.15;
+        overflow-wrap: anywhere;
+    }
+    /* Accent landmark, tied to the page colour rather than a fixed hue. */
+    h3::after {
+        content: "";
+        display: block;
+        width: var(--space-xl);
+        height: var(--rule);
+        margin-top: var(--space-sm);
+        background: var(--color-light);
     }
 
+    /* flex:1 absorbs the slack from unequal description lengths, so meta and
+       actions sit as one bottom-anchored foot block across all three cards. */
     p.description {
-        margin-bottom: 5px;
-    }
-    p.meta {
-        margin-top: 0;
-        font-size: 16px;
-        color: #666;
-    }
-    p.meta span {
-        color: #A7A7A7;
-    }
-    a.button {
-        padding: 10px;
+        flex: 1;
+        margin: var(--space-md) 0 0 0;
         font-size: 18px;
-        border: none;
-        cursor: pointer;
-        -webkit-apperance: none;
-        background: #F7F7F7;
-        color: #333;
+        line-height: 28px;
     }
+
+    /* Wide gaps rather than separators — a wrapped row must never open with
+       an orphaned "·", which reads as a rendering fault. */
+    ul.meta {
+        display: flex;
+        flex-wrap: wrap;
+        gap: var(--space-2xs) var(--space-lg);
+        margin: var(--space-lg) 0 0 0;
+        padding: var(--space-sm) 0 0 0;
+        border-top: 1px solid var(--work-rule-hair);
+        list-style: none;
+        font-size: 15px;
+        line-height: 24px;
+        color: var(--work-ink-2);
+    }
+
+    p.actions {
+        display: flex;
+        flex-wrap: wrap;
+        gap: var(--space-xs);
+        margin: var(--space-lg) 0 0 0;
+    }
+
+    a.button {
+        padding: var(--space-xs) var(--space-md);
+        font-size: 17px;
+        line-height: 24px;
+        white-space: nowrap;
+        cursor: pointer;
+        appearance: none;
+        text-decoration: none;
+        background: transparent;
+        color: var(--work-button-ink);
+        border: var(--rule) solid var(--work-control-rule);
+        transition: background-color var(--dur-micro) var(--ease-out),
+                    border-color var(--dur-micro) var(--ease-out),
+                    color var(--dur-micro) var(--ease-out),
+                    transform var(--dur-micro) var(--ease-out);
+    }
+    /* Hover/active fills are scheme-specific so the label always clears 4.5:1.
+       The bright accent (#0DCA70) only carries 2.2:1 against white, so light
+       mode fills with the darker green and reverses to white. */
     a.button:hover {
-        background: var(--color-green);
-        color: white;
+        background: var(--work-btn-fill);
+        border-color: var(--work-btn-fill);
+        color: var(--work-btn-fill-ink);
+    }
+    /* Press is a 1px nudge, not a third fill — a darker fill under the same
+       label colour drops below 4.5:1 in dark mode. */
+    a.button:active {
+        background: var(--work-btn-fill);
+        border-color: var(--work-btn-fill);
+        color: var(--work-btn-fill-ink);
+        transform: translateY(1px);
+    }
+    a.button:focus-visible {
+        outline: var(--rule) solid var(--work-focus);
+        outline-offset: 3px;
+        transition: none; /* focus rings appear instantly — never animated */
     }
 }
+
+@media (pointer: coarse) {
+    article.work a.button {
+        min-height: 44px;
+        display: inline-flex;
+        align-items: center;
+    }
+}
+
+
+/* Timeline — a real spine, so the marker can't drift. */
 
 div.timeline {
-    max-width: 790px;
+    max-width: var(--measure);
+    padding: 0 var(--gutter);
+    margin-top: var(--space-xl);
 }
 div.timeline-item {
-    width: 100%;
+    position: relative;
+    padding: 0 0 var(--space-xl) var(--space-lg);
+    border-left: var(--rule) solid var(--work-spine);
+
+    h5, h4, p {
+        padding: 0;
+        max-width: none;
+        /* Long unbreakable tokens (paths, URLs — e.g. the EDITED entry's
+           "infra/devops/systems/whatever-you-call-it") otherwise widen the
+           whole document and give the page a horizontal scrollbar at 320px. */
+        overflow-wrap: break-word;
+    }
+
+    /* Square marker — the site has no rounded shapes anywhere. */
+    &::before {
+        content: "";
+        position: absolute;
+        left: calc(var(--rule) * -1 - 4px);
+        top: 8px;
+        width: 10px;
+        height: 10px;
+        background: var(--color-light);
+    }
 
     h5 {
-        font-weight: normal;
         margin: 0;
-        opacity: 0.8;
+        font-weight: normal;
         font-size: 15px;
-
-        &::before {
-            content: "•";
-            font-size: 30px;
-            line-height: 0;
-            position: absolute;
-            margin: 8px 0 0 -14px;
-            opacity: 0.4;
-        }
+        line-height: 24px;
+        letter-spacing: 0.02em;
+        font-variant-numeric: tabular-nums;
+        color: var(--work-ink-2);
     }
 
     h4 {
-        margin: 10px 0 0 0;
+        margin: var(--space-2xs) 0 0 0;
         font-size: 24px;
+        line-height: 1.2;
     }
 
     p {
-        margin: 10px 0 60px 0;
+        margin: var(--space-sm) 0 0 0;
     }
+}
+/* The spine ends with the last entry's copy rather than trailing into whitespace. */
+div.timeline-item:last-child {
+    padding-bottom: 0;
 }
 
 
@@ -554,4 +690,16 @@ div.username-links {
 
 section#mast.now-map {
     background-image: url(/img/pages/now/map.png);
+}
+
+
+/* Reduced motion */
+
+@media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+        transition-duration: 1ms !important;
+        animation-duration: 1ms !important;
+        animation-iteration-count: 1 !important;
+        scroll-behavior: auto !important;
+    }
 }
