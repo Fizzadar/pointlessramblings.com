@@ -3,7 +3,7 @@ title: On the end of coding, and the beginning of doing
 date: 2026-12-30
 ---
 
-There’s been a few great posts recently about the end of writing code and I feel compelled, for the first time in a long while, to write up my thoughts.
+There’s been a [few](https://news.ycombinator.com/item?id=51083345) [great](https://news.ycombinator.com/item?id=51074546) [posts](https://news.ycombinator.com/item?id=51054158) recently about the end of writing code and I feel compelled, for the first time in a long while, to write up my thoughts.
 
 I love writing code. I could spend hours organising a codebase, making all the names make sense, getting the abstractions right, making the code self-describing, breaking large changes into reviewable commits, and so on. This was my hobby, perhaps an obsession. I’d write code at work during the day and close out the evening noodling away on a side project or three. Over the years this has become a core part of my being, a true passion.
 
